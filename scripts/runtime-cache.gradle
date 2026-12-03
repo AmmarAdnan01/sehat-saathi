@@ -1,0 +1,22 @@
+// Optional release-only cache of unmodified, checksum-verified official runtimes.
+// Other versions continue resolving through the normal project repositories.
+def runtimeCache = System.getenv('SEHAT_RUNTIME_CACHE')
+if (runtimeCache && new File(runtimeCache).isDirectory()) {
+    allprojects {
+        repositories {
+            exclusiveContent {
+                forRepository {
+                    maven {
+                        name = 'SehatVerifiedRuntimeCache'
+                        url = uri(runtimeCache)
+                        metadataSources { gradleMetadata(); mavenPom() }
+                    }
+                }
+                filter {
+                    includeVersion('com.facebook.react', 'react-android', '0.88.1')
+                    includeVersion('com.facebook.hermes', 'hermes-android', '260318099.0.5')
+                }
+            }
+        }
+    }
+}
